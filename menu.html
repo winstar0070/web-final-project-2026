@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>바삭치킨 - 메뉴</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">바삭치킨</a>
+    <nav>
+      <ul class="menu">
+        <li><a href="index.html">홈</a></li>
+        <li><a href="menu.html" class="active">메뉴</a></li>
+        <li><a href="story.html">브랜드 소개</a></li>
+        <li><a href="stores.html">매장·문의</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="cart-btn" onclick="openCart()">장바구니 (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2>전체 메뉴</h2>
+      <p style="color:#d4d4d8; margin-bottom:20px;">원하는 메뉴를 클릭하면 옵션(뼈/순살)과 수량을 선택해서 장바구니에 담을 수 있습니다.</p>
+
+      <div class="filter-btns">
+        <button type="button" class="filter-btn active" onclick="filterMenu('all', this)">전체</button>
+        <button type="button" class="filter-btn" onclick="filterMenu('chicken', this)">치킨</button>
+        <button type="button" class="filter-btn" onclick="filterMenu('side', this)">사이드</button>
+        <button type="button" class="filter-btn" onclick="filterMenu('drink', this)">음료</button>
+      </div>
+
+      <ul class="card-list" id="menu-list">
+        <li class="card clickable" data-category="chicken" onclick="openDetail('바삭 후라이드', 19000, '겉은 바삭하고 속은 촉촉한 바삭치킨의 기본 메뉴입니다.', true)">
+          <div class="thumb">🍗<span>후라이드</span></div>
+          <span class="tag">인기</span>
+          <h3>바삭 후라이드</h3>
+          <p>겉은 바삭하고 속은 촉촉한 기본 후라이드 치킨입니다.</p>
+          <div class="price">19,000원</div>
+        </li>
+
+        <li class="card clickable" data-category="chicken" onclick="openDetail('간장마늘 치킨', 21000, '짭짤한 간장 소스에 마늘 향이 어우러진 메뉴입니다.', true)">
+          <div class="thumb">🧄<span>간장마늘</span></div>
+          <span class="tag">추천</span>
+          <h3>간장마늘 치킨</h3>
+          <p>달콤 짭짤한 간장 소스와 마늘 풍미가 잘 어울립니다.</p>
+          <div class="price">21,000원</div>
+        </li>
+
+        <li class="card clickable" data-category="chicken" onclick="openDetail('매운양념 치킨', 21000, '매콤달콤한 특제 양념 소스를 버무린 치킨입니다.', true)">
+          <div class="thumb">🌶️<span>매운양념</span></div>
+          <span class="tag">매운맛</span>
+          <h3>매운양념 치킨</h3>
+          <p>칼칼하게 매운 양념이 입맛을 돋우는 메뉴입니다.</p>
+          <div class="price">21,000원</div>
+        </li>
+
+        <li class="card clickable" data-category="chicken" onclick="openDetail('치즈뿌링 치킨', 22000, '고소한 치즈 시즈닝을 듬뿍 뿌린 치킨입니다.', true)">
+          <div class="thumb">🧀<span>치즈뿌링</span></div>
+          <h3>치즈뿌링 치킨</h3>
+          <p>단짠단짠 치즈 가루가 듬뿍 올라간 인기 메뉴입니다.</p>
+          <div class="price">22,000원</div>
+        </li>
+
+        <li class="card clickable" data-category="chicken" onclick="openDetail('허니버터 치킨', 21000, '달콤한 꿀과 고소한 버터 향이 가득한 치킨입니다.', true)">
+          <div class="thumb">🍯<span>허니버터</span></div>
+          <h3>허니버터 치킨</h3>
+          <p>부드럽고 달콤해서 아이들도 좋아하는 맛입니다.</p>
+          <div class="price">21,000원</div>
+        </li>
+
+        <li class="card clickable" data-category="side" onclick="openDetail('케이준 감자튀김', 5000, '양념이 되어 있어 짭짤하고 바삭한 감자튀김입니다.', false)">
+          <div class="thumb">🍟<span>감자튀김</span></div>
+          <h3>케이준 감자튀김</h3>
+          <p>치킨과 같이 먹기 좋은 바삭한 케이준 감자튀김입니다.</p>
+          <div class="price">5,000원</div>
+        </li>
+
+        <li class="card clickable" data-category="side" onclick="openDetail('모짜렐라 치즈볼 (5개)', 5500, '쫀득한 피 안에 치즈가 꽉 찬 치즈볼 5개입니다.', false)">
+          <div class="thumb">🟡<span>치즈볼</span></div>
+          <span class="tag">사이드 인기</span>
+          <h3>모짜렐라 치즈볼 (5개)</h3>
+          <p>따뜻할 때 먹으면 치즈가 쭉 늘어나는 치즈볼입니다.</p>
+          <div class="price">5,500원</div>
+        </li>
+
+        <li class="card clickable" data-category="drink" onclick="openDetail('콜라 500ml', 2500, '시원하고 톡 쏘는 탄산음료입니다.', false)">
+          <div class="thumb">🥤<span>콜라</span></div>
+          <h3>콜라 500ml</h3>
+          <p>치킨과 잘 어울리는 시원한 콜라입니다.</p>
+          <div class="price">2,500원</div>
+        </li>
+
+        <li class="card clickable" data-category="drink" onclick="openDetail('레몬 에이드', 4000, '상큼한 레몬으로 만든 수제 에이드입니다.', false)">
+          <div class="thumb">🍋<span>에이드</span></div>
+          <h3>레몬 에이드</h3>
+          <p>느끼함을 싹 잡아주는 상큼한 레몬 에이드입니다.</p>
+          <div class="price">4,000원</div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 바삭치킨 (가상 브랜드 프로젝트)</p>
+    <p>주문/문의 : 1588-0000 | 서울시 성동구</p>
+  </footer>
+
+  <!-- 메뉴 상세 모달 -->
+  <div class="modal" id="detail-modal">
+    <div class="modal-box">
+      <button type="button" class="close-btn" onclick="closeDetail()">×</button>
+      <h2 id="detail-name">메뉴 이름</h2>
+      <p id="detail-desc" style="color:#d4d4d8; margin-bottom:12px;">메뉴 설명</p>
+      <div class="price" id="detail-base-price">0원</div>
+
+      <div class="option-box" id="bone-box">
+        <p style="font-size:14px; font-weight:bold; margin-bottom:8px;">뼈 / 순살 선택</p>
+        <label><input type="radio" name="bone" value="0" checked onchange="updateDetailTotal()"> 뼈 (기본)</label>
+        <label><input type="radio" name="bone" value="1000" onchange="updateDetailTotal()"> 순살 (+1,000원)</label>
+      </div>
+
+      <div class="qty-row">
+        <span>수량:</span>
+        <button type="button" onclick="changeQty(-1)">-</button>
+        <strong id="detail-qty">1</strong>
+        <button type="button" onclick="changeQty(1)">+</button>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+        <strong style="color:#facc15; font-size:18px;" id="detail-total">0원</strong>
+        <button type="button" class="btn" onclick="addDetailToCart()">장바구니 담기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 장바구니 모달 -->
+  <div class="modal" id="cart-modal">
+    <div class="modal-box">
+      <button type="button" class="close-btn" onclick="closeCart()">×</button>
+      <h2>장바구니</h2>
+      <div id="cart-list"></div>
+      <div class="cart-total" id="cart-total">총 0원</div>
+      <div style="margin-top: 16px; text-align: right;">
+        <button type="button" class="btn" onclick="orderCart()">주문하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="cart.js"></script>
+  <script>
+    var selectedName = '';
+    var selectedPrice = 0;
+    var selectedHasBone = true;
+    var selectedQty = 1;
+
+    function filterMenu(category, btn) {
+      var btns = document.querySelectorAll('.filter-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('active');
+      }
+      btn.classList.add('active');
+
+      var cards = document.querySelectorAll('#menu-list .card');
+      for (var j = 0; j < cards.length; j++) {
+        if (category === 'all' || cards[j].getAttribute('data-category') === category) {
+          cards[j].style.display = 'flex';
+        } else {
+          cards[j].style.display = 'none';
+        }
+      }
+    }
+
+    function openDetail(name, price, desc, hasBone) {
+      selectedName = name;
+      selectedPrice = price;
+      selectedHasBone = hasBone;
+      selectedQty = 1;
+
+      document.getElementById('detail-name').textContent = name;
+      document.getElementById('detail-desc').textContent = desc;
+      document.getElementById('detail-base-price').textContent = price.toLocaleString() + '원';
+      document.getElementById('detail-qty').textContent = selectedQty;
+
+      var boneBox = document.getElementById('bone-box');
+      boneBox.style.display = hasBone ? 'block' : 'none';
+
+      var radios = document.getElementsByName('bone');
+      radios[0].checked = true;
+
+      updateDetailTotal();
+      document.getElementById('detail-modal').classList.add('open');
+    }
+
+    function closeDetail() {
+      document.getElementById('detail-modal').classList.remove('open');
+    }
+
+    function changeQty(num) {
+      selectedQty += num;
+      if (selectedQty < 1) selectedQty = 1;
+      document.getElementById('detail-qty').textContent = selectedQty;
+      updateDetailTotal();
+    }
+
+    function getUnitPrice() {
+      var extra = 0;
+      if (selectedHasBone) {
+        var radios = document.getElementsByName('bone');
+        for (var i = 0; i < radios.length; i++) {
+          if (radios[i].checked) {
+            extra = Number(radios[i].value);
+          }
+        }
+      }
+      return selectedPrice + extra;
+    }
+
+    function updateDetailTotal() {
+      var total = getUnitPrice() * selectedQty;
+      document.getElementById('detail-total').textContent = total.toLocaleString() + '원';
+    }
+
+    function addDetailToCart() {
+      var unitPrice = getUnitPrice();
+      var optionText = '';
+      if (selectedHasBone) {
+        var radios = document.getElementsByName('bone');
+        optionText = radios[1].checked ? '순살 (+1,000원)' : '뼈 (기본)';
+      }
+
+      addToCart(selectedName, unitPrice, optionText, selectedQty);
+      closeDetail();
+      alert(selectedName + '을(를) 장바구니에 담았습니다!');
+    }
+  </script>
+</body>
+</html>
