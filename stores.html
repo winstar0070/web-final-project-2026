@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>바삭치킨 - 매장·문의</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">바삭치킨</a>
+    <nav>
+      <ul class="menu">
+        <li><a href="index.html">홈</a></li>
+        <li><a href="menu.html">메뉴</a></li>
+        <li><a href="story.html">브랜드 소개</a></li>
+        <li><a href="stores.html" class="active">매장·문의</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="cart-btn" onclick="openCart()">장바구니 (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2>매장 안내</h2>
+      <div class="filter-btns">
+        <button type="button" class="filter-btn active" onclick="filterStores('all', this)">전체</button>
+        <button type="button" class="filter-btn" onclick="filterStores('서울', this)">서울</button>
+        <button type="button" class="filter-btn" onclick="filterStores('경기', this)">경기</button>
+        <button type="button" class="filter-btn" onclick="filterStores('부산', this)">부산</button>
+      </div>
+
+      <ul class="card-list" id="store-list">
+        <li class="card" data-region="서울">
+          <span class="tag">서울</span>
+          <h3>성수 본점</h3>
+          <p>서울특별시 성동구 연무장길 48 1층</p>
+          <p>영업시간: 12:00 ~ 24:00</p>
+          <p>전화: 02-123-4567</p>
+        </li>
+
+        <li class="card" data-region="서울">
+          <span class="tag">서울</span>
+          <h3>홍대입구점</h3>
+          <p>서울특별시 마포구 양화로 120 1층</p>
+          <p>영업시간: 15:00 ~ 02:00</p>
+          <p>전화: 02-234-5678</p>
+        </li>
+
+        <li class="card" data-region="서울">
+          <span class="tag">서울</span>
+          <h3>강남역점</h3>
+          <p>서울특별시 강남구 강남대로 350 1층</p>
+          <p>영업시간: 11:30 ~ 01:00</p>
+          <p>전화: 02-345-6789</p>
+        </li>
+
+        <li class="card" data-region="경기">
+          <span class="tag">경기</span>
+          <h3>수원 인계점</h3>
+          <p>경기도 수원시 팔달구 인계로 102 1층</p>
+          <p>영업시간: 14:00 ~ 01:00</p>
+          <p>전화: 031-456-7890</p>
+        </li>
+
+        <li class="card" data-region="부산">
+          <span class="tag">부산</span>
+          <h3>부산 서면점</h3>
+          <p>부산광역시 부산진구 중앙대로 680 1층</p>
+          <p>영업시간: 15:00 ~ 01:30</p>
+          <p>전화: 051-567-8901</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>가맹 및 단체주문 문의</h2>
+      <form class="form-box" id="contact-form" onsubmit="return submitInquiry(event)" novalidate>
+        <div class="field" id="field-type">
+          <label for="inq-type">문의 종류</label>
+          <select id="inq-type">
+            <option value="">선택해 주세요</option>
+            <option value="가맹 문의">가맹 문의</option>
+            <option value="단체 주문">단체 주문</option>
+            <option value="기타 문의">기타 문의</option>
+          </select>
+          <p class="msg">문의 종류를 선택해 주세요.</p>
+        </div>
+
+        <div class="field" id="field-name">
+          <label for="inq-name">이름</label>
+          <input type="text" id="inq-name" placeholder="홍길동">
+          <p class="msg">이름을 입력해 주세요.</p>
+        </div>
+
+        <div class="field" id="field-phone">
+          <label for="inq-phone">연락처</label>
+          <input type="tel" id="inq-phone" placeholder="010-1234-5678">
+          <p class="msg">올바른 연락처를 입력해 주세요.</p>
+        </div>
+
+        <div class="field" id="field-email">
+          <label for="inq-email">이메일</label>
+          <input type="email" id="inq-email" placeholder="example@email.com">
+          <p class="msg">올바른 이메일을 입력해 주세요.</p>
+        </div>
+
+        <div class="field" id="field-text">
+          <label for="inq-text">문의 내용</label>
+          <textarea id="inq-text" rows="4" placeholder="궁금한 내용을 입력해 주세요."></textarea>
+          <p class="msg">문의 내용을 5자 이상 입력해 주세요.</p>
+        </div>
+
+        <button type="submit" class="btn" style="width:100%;">문의 보내기</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 바삭치킨 (가상 브랜드 프로젝트)</p>
+    <p>주문/문의 : 1588-0000 | 서울시 성동구</p>
+  </footer>
+
+  <!-- 장바구니 모달 -->
+  <div class="modal" id="cart-modal">
+    <div class="modal-box">
+      <button type="button" class="close-btn" onclick="closeCart()">×</button>
+      <h2>장바구니</h2>
+      <div id="cart-list"></div>
+      <div class="cart-total" id="cart-total">총 0원</div>
+      <div style="margin-top: 16px; text-align: right;">
+        <button type="button" class="btn" onclick="orderCart()">주문하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="cart.js"></script>
+  <script>
+    function filterStores(region, btn) {
+      var btns = document.querySelectorAll('.filter-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('active');
+      }
+      btn.classList.add('active');
+
+      var cards = document.querySelectorAll('#store-list .card');
+      for (var j = 0; j < cards.length; j++) {
+        if (region === 'all' || cards[j].getAttribute('data-region') === region) {
+          cards[j].style.display = 'flex';
+        } else {
+          cards[j].style.display = 'none';
+        }
+      }
+    }
+
+    function setError(fieldId, hasError) {
+      var box = document.getElementById(fieldId);
+      if (hasError) {
+        box.classList.add('error');
+      } else {
+        box.classList.remove('error');
+      }
+    }
+
+    function submitInquiry(e) {
+      e.preventDefault();
+
+      var typeVal = document.getElementById('inq-type').value;
+      var nameVal = document.getElementById('inq-name').value.trim();
+      var phoneVal = document.getElementById('inq-phone').value.trim();
+      var emailVal = document.getElementById('inq-email').value.trim();
+      var textVal = document.getElementById('inq-text').value.trim();
+
+      var ok = true;
+
+      if (typeVal === '') {
+        setError('field-type', true);
+        ok = false;
+      } else {
+        setError('field-type', false);
+      }
+
+      if (nameVal === '') {
+        setError('field-name', true);
+        ok = false;
+      } else {
+        setError('field-name', false);
+      }
+
+      if (phoneVal.length < 9) {
+        setError('field-phone', true);
+        ok = false;
+      } else {
+        setError('field-phone', false);
+      }
+
+      if (emailVal.indexOf('@') === -1 || emailVal.indexOf('.') === -1) {
+        setError('field-email', true);
+        ok = false;
+      } else {
+        setError('field-email', false);
+      }
+
+      if (textVal.length < 5) {
+        setError('field-text', true);
+        ok = false;
+      } else {
+        setError('field-text', false);
+      }
+
+      if (!ok) {
+        return false;
+      }
+
+      alert(nameVal + '님의 문의가 접수되었습니다!');
+      document.getElementById('contact-form').reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
