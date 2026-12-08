@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>바삭치킨 - 브랜드 소개</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">바삭치킨</a>
+    <nav>
+      <ul class="menu">
+        <li><a href="index.html">홈</a></li>
+        <li><a href="menu.html">메뉴</a></li>
+        <li><a href="story.html" class="active">브랜드 소개</a></li>
+        <li><a href="stores.html">매장·문의</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="cart-btn" onclick="openCart()">장바구니 (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2>바삭치킨 이야기</h2>
+      <div class="story-box">
+        <p>바삭치킨은 2023년 작은 치킨집에서 "어떻게 하면 마지막 한 조각까지 바삭하게 먹을 수 있을까?"라는 고민으로 시작했습니다.</p>
+        <p>화려한 메뉴보다 기본에 충실한 맛을 만들기 위해 신선한 냉장 닭고기와 깨끗한 기름만 고집하고 있습니다.</p>
+        <p>언제 시켜도 믿고 먹을 수 있는 동네 단골 치킨집이 되는 것이 바삭치킨의 목표입니다.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>조리 과정 3단계</h2>
+      <ul class="card-list">
+        <li class="card">
+          <span class="tag">1단계</span>
+          <h3>24시간 저온 숙성</h3>
+          <p>생닭을 특제 양념 물에 하루 동안 숙성해 잡내를 없애고 속살까지 간이 배게 합니다.</p>
+        </li>
+        <li class="card">
+          <span class="tag">2단계</span>
+          <h3>전용 튀김가루 배합</h3>
+          <p>쌀가루를 섞은 전용 파우더를 사용해 얇고 바삭한 튀김옷을 만듭니다.</p>
+        </li>
+        <li class="card">
+          <span class="tag">3단계</span>
+          <h3>두 번 튀기기</h3>
+          <p>1차로 속을 익히고, 주문이 들어오면 한 번 더 바삭하게 튀겨서 바로 포장합니다.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>걸어온 길</h2>
+      <ul class="history-list">
+        <li><strong>2023년 5월</strong> · 서울 성수동 바삭치킨 1호점 오픈</li>
+        <li><strong>2024년 4월</strong> · 간장마늘 치킨, 매운양념 치킨 정식 출시</li>
+        <li><strong>2025년 9월</strong> · 서울·경기·부산 5개 매장 확장</li>
+        <li><strong>2026년 12월</strong> · 온라인 주문 페이지 오픈</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 바삭치킨 (가상 브랜드 프로젝트)</p>
+    <p>주문/문의 : 1588-0000 | 서울시 성동구</p>
+  </footer>
+
+  <!-- 장바구니 모달 -->
+  <div class="modal" id="cart-modal">
+    <div class="modal-box">
+      <button type="button" class="close-btn" onclick="closeCart()">×</button>
+      <h2>장바구니</h2>
+      <div id="cart-list"></div>
+      <div class="cart-total" id="cart-total">총 0원</div>
+      <div style="margin-top: 16px; text-align: right;">
+        <button type="button" class="btn" onclick="orderCart()">주문하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="cart.js"></script>
+</body>
+</html>
