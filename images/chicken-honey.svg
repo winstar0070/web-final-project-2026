@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="허니버터 치킨">
+  <defs>
+    <linearGradient id="bg-honey" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#fed7aa"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="200" rx="16" fill="url(#bg-honey)"/>
+  <ellipse cx="160" cy="154" rx="92" ry="18" fill="#d97706" opacity="0.2"/>
+  <ellipse cx="160" cy="144" rx="84" ry="22" fill="#ffffff" stroke="#f59e0b" stroke-width="3"/>
+  <g transform="translate(88, 66)">
+    <path d="M22 52 C14 34, 24 12, 48 10 C68 8, 86 22, 86 42 C86 60, 68 72, 46 72 C32 72, 26 62, 22 52 Z" fill="#d97706"/>
+    <path d="M58 58 C60 36, 76 20, 100 22 C122 24, 134 40, 128 58 C122 74, 102 80, 80 78 C66 76, 58 68, 58 58 Z" fill="#f59e0b"/>
+    <path d="M36 28 Q52 16 70 28 T104 34" stroke="#fef08a" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="88" cy="54" r="4" fill="#fef3c7"/>
+  </g>
+  <text x="160" y="186" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#92400e">HONEY BUTTER</text>
+</svg>
