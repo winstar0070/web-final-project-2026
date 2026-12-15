@@ -15,10 +15,10 @@
 
 | 순서 | 섹션 | 레이아웃 및 주요 내용 |
 | --- | --- | --- |
-| 1 | 히어로 배너 | Swiper 슬라이더 기반 3장 프로모션 배너(슬로건, 대표 이미지, 페이지 이동 CTA 버튼) |
-| 2 | 인기 메뉴 | 3열 카드 그리드(PC 3열 / 태블릿 2열 / 모바일 1열), 대표 치킨 3종 이미지·설명·가격 |
-| 3 | 바삭치킨의 약속 | 2단 스플릿 레이아웃(왼쪽 브랜드 철학 소개 + 오른쪽 번호형 원칙 리스트 3개) |
-| 4 | 진행 중인 이벤트 | 2열 가로 배너 카드, 버튼 클릭 시 이벤트 상세 모달(`#event-modal`) 열기·닫기 |
+| 1 | 히어로 배너 | Swiper 슬라이더 기반 3장 프로모션 배너(슬로건, 대표 사진, 페이지 이동 버튼) |
+| 2 | 인기 메뉴 | 3열 사진 카드 그리드(PC 3열 / 태블릿 2열 / 모바일 1열), 대표 치킨 3종 사진·설명·가격 |
+| 3 | 바삭치킨의 약속 | 2단 에디토리얼 레이아웃(왼쪽 브랜드 철학 소개 + 오른쪽 번호형 원칙 리스트 3개) |
+| 4 | 진행 중인 이벤트 | 2열 공지형 카드, 버튼 클릭 시 이벤트 상세 모달(`#event-modal`) 열기·닫기 |
 | 5 | 매장·문의 안내 | 하단 CTA 배너(대표번호, 매장별 영업시간 안내, 전국 매장 요약 및 `contact.html` 이동 버튼) |
 
 ### 문의하기 페이지 (`contact.html`)
@@ -35,7 +35,7 @@
 
 | 라이브러리 | 적용 위치 | 사용할 이유 |
 | --- | --- | --- |
-| Swiper (`v11`) | `index.html` 히어로 배너 (`.hero-swiper`) | 여러 프로모션과 대표 메뉴를 자동 재생·화살표·페이지네이션·모바일 터치 스와이프로 직관적으로 보여주기 위해 적용했다. |
+| Swiper (`v11.2.10`) | `index.html` 히어로 배너 (`.hero-swiper`) | 여러 프로모션과 대표 메뉴를 자동 재생·화살표·페이지네이션·모바일 터치 스와이프로 직관적으로 보여주기 위해 적용했다. |
 | AOS (`v2.3.4`) | 전 페이지 주요 섹션 (`data-aos="fade-up"`) | 스크롤 위치에 맞춰 각 섹션이 부드럽게 등장하는 시각적 효과를 간결하게 구현하기 위해 적용했다. |
 
 ## 4. 필수 요건 배치 계획
@@ -61,7 +61,7 @@
 모든 페이지의 공통 헤더 안에 `id="dark-mode-btn"`인 버튼을 배치한다.
 
 ```html
-<button type="button" id="dark-mode-btn" class="theme-btn" aria-pressed="false">🌙 다크모드</button>
+<button type="button" id="dark-mode-btn" class="theme-btn" aria-pressed="false">다크모드</button>
 ```
 
 `common.js`에서는 `document.getElementById('dark-mode-btn')`으로 버튼 요소를 찾아 `darkModeBtn` 변수에 저장한 뒤, 요소가 존재할 때 `addEventListener('click', toggleDarkMode)`로 **클릭(`click`) 이벤트**를 연결한다.
@@ -85,17 +85,17 @@ function toggleDarkMode() {
 	document.body.classList.toggle('dark-mode');
 
 	if (document.body.classList.contains('dark-mode')) {
-		darkModeBtn.textContent = '☀️ 라이트모드';
+		darkModeBtn.textContent = '라이트모드';
 		darkModeBtn.setAttribute('aria-pressed', 'true');
 	} else {
-		darkModeBtn.textContent = '🌙 다크모드';
+		darkModeBtn.textContent = '다크모드';
 		darkModeBtn.setAttribute('aria-pressed', 'false');
 	}
 }
 ```
 
 - **클래스 추가·제거 방식:** `document.body.classList.toggle('dark-mode')`는 `<body>` 태그에 `dark-mode` 클래스가 없으면 추가하고, 이미 존재하면 제거한다.
-- **버튼 상태 동기화:** 이어서 `document.body.classList.contains('dark-mode')`로 현재 다크모드 적용 여부를 확인해, 다크모드가 켜진 상태면 버튼 문구를 `☀️ 라이트모드`와 `aria-pressed="true"`로 바꾸고, 꺼진 상태면 `🌙 다크모드`와 `aria-pressed="false"`로 되돌린다.
+- **버튼 상태 동기화:** 이어서 `document.body.classList.contains('dark-mode')`로 현재 다크모드 적용 여부를 확인해, 다크모드가 켜진 상태면 버튼 문구를 `라이트모드`와 `aria-pressed="true"`로 바꾸고, 꺼진 상태면 `다크모드`와 `aria-pressed="false"`로 되돌린다.
 
 ### 3단계: CSS에서 클래스 변화로 화면 색상이 바뀌는 원리 (`style.css`)
 
@@ -104,31 +104,33 @@ function toggleDarkMode() {
 ```css
 /* style.css (핵심 변수 및 스타일 발췌) */
 :root {
-	--bg-main: #f8f9fa;
-	--bg-header: #ffffff;
+	--bg-main: #f9f7f2;
+	--bg-header: #f9f7f2;
 	--bg-card: #ffffff;
-	--bg-soft: #f1f5f9;
+	--bg-soft: #f0ece3;
 	--bg-input: #ffffff;
-	--text-main: #18181b;
-	--text-sub: #52525b;
-	--border-color: #e4e4e7;
-	--accent: #c2410c;
+	--text-main: #1c1917;
+	--text-sub: #57534e;
+	/* ... 보조 색상 변수 일부 생략 */
+	--border-color: #dfd9ce;
+	--accent: #b83714;
 	--on-accent: #ffffff;
 	/* ... 나머지 변수 일부 생략 */
 }
 
 body.dark-mode {
 	color-scheme: dark;
-	--bg-main: #18181b;
-	--bg-header: #121215;
-	--bg-card: #27272a;
-	--bg-soft: #202024;
-	--bg-input: #18181b;
-	--text-main: #f4f4f5;
-	--text-sub: #d4d4d8;
-	--border-color: #3f3f46;
-	--accent: #f97316;
-	--on-accent: #18181b;
+	--bg-main: #161412;
+	--bg-header: #161412;
+	--bg-card: #1f1c19;
+	--bg-soft: #282420;
+	--bg-input: #161412;
+	--text-main: #f3efe8;
+	--text-sub: #c6bfb4;
+	/* ... 보조 색상 변수 일부 생략 */
+	--border-color: #36302a;
+	--accent: #e56b38;
+	--on-accent: #161412;
 	/* ... 나머지 변수 일부 생략 */
 }
 
@@ -162,7 +164,7 @@ body {
 			</ul>
 		</nav>
 		<div class="header-actions">
-			<button type="button" id="dark-mode-btn" class="theme-btn" aria-pressed="false">🌙 다크모드</button>
+			<button type="button" id="dark-mode-btn" class="theme-btn" aria-pressed="false">다크모드</button>
 			<button type="button" id="hamburger-btn" class="hamburger-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb">
 				<span class="hamburger-line"></span>
 				<span class="hamburger-line"></span>
@@ -180,7 +182,7 @@ body {
 기본 스타일(화면 너비 `769px` 이상)에서는 메뉴를 가로로 나열하고 햄버거 버튼을 숨긴다. 화면 너비가 **`768px` 이하**가 되면 `@media (max-width: 768px)` 조건이 적용된다.
 
 ```css
-/* 기본 스타일 (PC / 태블릿, 관련 속성 발췌) */
+/* 기본 스타일 (PC / 태블릿, 헤더 관련 속성 발췌) */
 .container {
 	padding: 0 24px;
 	/* ... width, max-width, margin 일부 생략 */
@@ -201,12 +203,13 @@ body {
 .menu {
 	display: flex;
 	flex-direction: row;
-	gap: 20px;
+	gap: 24px;
 }
 
 .menu a {
 	display: inline-block;
-	padding: 6px 12px;
+	padding: 6px 2px;
+	border-bottom: 2px solid transparent;
 	/* ... 색상 및 전환 속성 일부 생략 */
 }
 
@@ -238,7 +241,6 @@ body {
 		background-color: var(--bg-header);
 		border-bottom: 1px solid var(--border-color);
 		padding: 16px 20px;
-		box-shadow: var(--shadow);
 	}
 
 	.gnb.open {
@@ -253,11 +255,12 @@ body {
 	.menu a {
 		display: block;
 		width: 100%;
-		padding: 10px 12px;
+		padding: 10px 4px;
+		border-bottom: 1px solid var(--border-color);
 	}
 
 	.theme-btn {
-		padding: 7px 10px;
+		padding: 6px 10px;
 		font-size: 13px;
 	}
 	/* ... 본문 섹션 반응형 속성 일부 생략 */
@@ -273,12 +276,12 @@ body {
 | `.hamburger-btn` | `display` | `none` → `flex` | PC에서는 불필요한 햄버거 버튼을 숨겼다가, 모바일 폭에서만 3줄 아이콘 버튼을 화면에 나타나게 한다. |
 | `.gnb` | `display` | `block` → `none` (`.gnb.open`일 때 `block`) | 좁은 화면에서 메뉴가 로고·버튼과 겹치지 않도록 평소에는 숨기고, 햄버거 버튼 클릭으로 `open` 클래스가 붙을 때만 펼쳐지게 한다. |
 | `.gnb` | `position`, `top`, `left`, `right` | 기본 흐름(`static`) → `absolute`, `top: 100%`, `left: 0`, `right: 0` | `position: sticky`인 `.site-header`의 바로 아래쪽 전체 너비를 덮는 드롭다운 패널 형태로 메뉴가 열리게 한다. |
-| `.gnb` | `background-color`, `border-bottom`, `padding`, `box-shadow` | 없음 → 헤더 배경·하단 테두리·여백·그림자 추가 | 본문 위에 겹쳐 열리는 드롭다운 메뉴가 배경 콘텐츠와 명확히 구분되도록 시각적 경계를 만든다. |
-| `.menu` | `flex-direction`, `gap` | `row`, `20px` → `column`, `6px` | 가로 배치된 4개 메뉴 항목을 세로 리스트 형태로 바꿔 모바일에서 줄바꿈 깨짐 없이 한눈에 읽히게 한다. |
-| `.menu a` | `display`, `width`, `padding` | `inline-block`, 콘텐츠 너비, `6px 12px` → `block`, `100%`, `10px 12px` | 손가락으로 터치하기 쉽도록 각 메뉴 링크가 가로 전체 영역을 차지하고 세로 터치 영역이 넓어지게 한다. |
-| `.theme-btn` | `padding`, `font-size` | `8px 14px`, `14px` → `7px 10px`, `13px` | 로고와 햄버거 버튼 사이 좁은 공간에서도 다크모드 버튼이 줄바꿈되지 않고 깔끔하게 들어가도록 크기를 조절한다. |
+| `.gnb` | `background-color`, `border-bottom`, `padding` | 없음 → 헤더 배경·하단 구분선·여백 추가 | 본문 위에 겹쳐 열리는 드롭다운 메뉴가 아래 콘텐츠와 깔끔하게 구분되도록 경계를 만든다. |
+| `.menu` | `flex-direction`, `gap` | `row`, `24px` → `column`, `6px` | 가로 배치된 4개 메뉴 항목을 세로 리스트 형태로 바꿔 모바일에서 줄바꿈 깨짐 없이 한눈에 읽히게 한다. |
+| `.menu a` | `display`, `width`, `padding`, `border-bottom` | `inline-block`, 콘텐츠 너비, `6px 2px`, 투명 하단선 → `block`, `100%`, `10px 4px`, `1px` 구분선 | 손가락으로 터치하기 쉽도록 각 메뉴 링크가 가로 전체 영역을 차지하고 항목 간 구분이 명확해지게 한다. |
+| `.theme-btn` | `padding`, `font-size` | `7px 14px`, `14px` → `6px 10px`, `13px` | 로고와 햄버거 버튼 사이 좁은 공간에서도 다크모드 버튼이 줄바꿈되지 않고 깔끔하게 들어가도록 크기를 조절한다. |
 
 ### 4. 최종 화면 변화
 
 - **PC·태블릿 (`769px` 이상):** 헤더 한 줄에 로고, 가로 4개 메뉴(`홈`, `메뉴`, `브랜드 소개`, `문의하기`), 다크모드 버튼이 나란히 표시되며 햄버거 버튼은 보이지 않는다.
-- **모바일 (`768px` 이하):** 상단 바에는 로고와 다크모드 버튼, 햄버거 버튼만 남아 레이아웃 깨짐 없이 깔끔하게 정리된다. 햄버거 버튼을 누르면 `common.js`의 `toggleMobileMenu` 함수가 `#gnb`에 `open` 클래스를 토글하여 헤더 바로 아래로 세로형 드롭다운 메뉴가 펼쳐지고, 다시 누르거나 메뉴 링크 선택·`Escape` 키 입력·화면 폭 `768px` 초과 리사이즈 시 `closeMobileMenu`로 자동 닫힌다.
+- **모바일 (`768px` 이하):** 상단 바에는 로고와 다크모드 버튼, 햄버거 버튼만 남아 레이아웃 깨짐 없이 정리된다. 햄버거 버튼을 누르면 `common.js`의 `toggleMobileMenu` 함수가 `#gnb`에 `open` 클래스를 토글하여 헤더 바로 아래로 세로형 드롭다운 메뉴가 펼쳐지고, 햄버거 버튼을 다시 누르면 `toggleMobileMenu`로 닫힌다. 또한 메뉴 링크 선택, `Escape` 키 입력, 화면 폭 `768px` 초과 리사이즈 시에는 `closeMobileMenu`가 실행되어 자동으로 닫힌다.

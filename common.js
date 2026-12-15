@@ -8,10 +8,10 @@ function toggleDarkMode() {
 	document.body.classList.toggle('dark-mode');
 
 	if (document.body.classList.contains('dark-mode')) {
-		darkModeBtn.textContent = '☀️ 라이트모드';
+		darkModeBtn.textContent = '라이트모드';
 		darkModeBtn.setAttribute('aria-pressed', 'true');
 	} else {
-		darkModeBtn.textContent = '🌙 다크모드';
+		darkModeBtn.textContent = '다크모드';
 		darkModeBtn.setAttribute('aria-pressed', 'false');
 	}
 }
@@ -54,6 +54,7 @@ if (hamburgerBtn && gnb) {
 	document.addEventListener('keydown', function (e) {
 		if (e.key === 'Escape' && gnb.classList.contains('open')) {
 			closeMobileMenu();
+			hamburgerBtn.focus();
 		}
 	});
 }

@@ -49,7 +49,7 @@ function getUnitPrice() {
 
 function updateDetailTotal() {
 	const total = getUnitPrice() * selectedQty;
-	detailTotal.textContent = total.toLocaleString() + '원';
+	detailTotal.textContent = total.toLocaleString('ko-KR') + '원';
 }
 
 function openDetailModal(btn) {
@@ -60,7 +60,7 @@ function openDetailModal(btn) {
 
 	detailName.textContent = btn.getAttribute('data-name');
 	detailDesc.textContent = btn.getAttribute('data-desc');
-	detailBasePrice.textContent = selectedPrice.toLocaleString() + '원';
+	detailBasePrice.textContent = selectedPrice.toLocaleString('ko-KR') + '원';
 	detailQty.textContent = selectedQty;
 
 	boneBox.style.display = selectedHasBone ? 'block' : 'none';
