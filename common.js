@@ -50,6 +50,12 @@ if (hamburgerBtn && gnb) {
 			closeMobileMenu();
 		}
 	});
+
+	document.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape' && gnb.classList.contains('open')) {
+			closeMobileMenu();
+		}
+	});
 }
 
 window.addEventListener('DOMContentLoaded', function () {
@@ -58,5 +64,10 @@ window.addEventListener('DOMContentLoaded', function () {
 			duration: 700,
 			once: true
 		});
+	} else {
+		const aosElements = document.querySelectorAll('[data-aos]');
+		for (let i = 0; i < aosElements.length; i++) {
+			aosElements[i].removeAttribute('data-aos');
+		}
 	}
 });

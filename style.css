@@ -11,18 +11,20 @@
 	--text-sub: #52525b;
 	--text-muted: #71717a;
 	--border-color: #e4e4e7;
-	--accent: #ea580c;
-	--accent-hover: #c2410c;
+	--accent: #c2410c;
+	--accent-hover: #9a3412;
+	--on-accent: #ffffff;
 	--highlight: #b45309;
 	--tag-bg: #fff7ed;
 	--tag-text: #c2410c;
 	--shadow: 0 4px 16px rgba(24, 24, 27, 0.06);
 	--overlay: rgba(0, 0, 0, 0.55);
 	--error: #dc2626;
-	--success: #16a34a;
+	--success: #15803d;
 }
 
 body.dark-mode {
+	color-scheme: dark;
 	--bg-main: #18181b;
 	--bg-header: #121215;
 	--bg-card: #27272a;
@@ -36,6 +38,7 @@ body.dark-mode {
 	--border-color: #3f3f46;
 	--accent: #f97316;
 	--accent-hover: #fb923c;
+	--on-accent: #18181b;
 	--highlight: #facc15;
 	--tag-bg: #3b1d0c;
 	--tag-text: #fdba74;
@@ -53,7 +56,7 @@ body.dark-mode {
 }
 
 body {
-	font-family: "Noto Sans KR", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+	font-family: "Malgun Gothic", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
 	font-size: 16px;
 	line-height: 1.6;
 	background-color: var(--bg-main);
@@ -265,7 +268,7 @@ main {
 	display: inline-block;
 	padding: 10px 20px;
 	background-color: var(--accent);
-	color: #ffffff;
+	color: var(--on-accent);
 	border: 1px solid var(--accent);
 	border-radius: 8px;
 	font-size: 15px;
@@ -288,7 +291,7 @@ main {
 
 .btn-outline:hover {
 	background-color: var(--accent);
-	color: #ffffff;
+	color: var(--on-accent);
 }
 
 .btn-full {
@@ -308,7 +311,13 @@ main {
 	background: linear-gradient(135deg, var(--hero-bg-start), var(--hero-bg-end));
 }
 
+.hero-swiper .swiper-slide {
+	height: auto;
+	display: flex;
+}
+
 .hero-slide {
+	width: 100%;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -514,7 +523,7 @@ main {
 	height: 44px;
 	border-radius: 10px;
 	background-color: var(--accent);
-	color: #ffffff;
+	color: var(--on-accent);
 	font-size: 16px;
 	font-weight: 800;
 	display: flex;
@@ -557,6 +566,7 @@ main {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+	flex-wrap: wrap;
 	gap: 10px;
 	margin-bottom: 10px;
 }
@@ -650,7 +660,7 @@ main {
 .filter-btn.active {
 	background-color: var(--accent);
 	border-color: var(--accent);
-	color: #ffffff;
+	color: var(--on-accent);
 }
 
 /* ===== 브랜드 소개 (스토리 / 연혁) ===== */
@@ -698,6 +708,10 @@ main {
 	align-items: start;
 }
 
+.contact-layout > * {
+	min-width: 0;
+}
+
 .form-box {
 	background-color: var(--bg-card);
 	border: 1px solid var(--border-color);
@@ -738,6 +752,7 @@ main {
 	border-radius: 10px;
 	font-size: 14px;
 	color: var(--text-sub);
+	overflow-wrap: anywhere;
 }
 
 .guide-list strong {
@@ -912,7 +927,7 @@ main {
 
 .option-box {
 	margin: 14px 0;
-	padding: 14px;
+	padding: 12px 14px 14px;
 	background-color: var(--bg-soft);
 	border: 1px solid var(--border-color);
 	border-radius: 10px;
@@ -922,7 +937,7 @@ main {
 	font-size: 14px;
 	font-weight: 700;
 	color: var(--text-main);
-	margin-bottom: 8px;
+	padding: 0 6px;
 }
 
 .option-box label {

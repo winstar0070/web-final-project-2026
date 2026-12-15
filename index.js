@@ -7,20 +7,31 @@ const eventModalDesc = document.getElementById('event-modal-desc');
 const eventModalNote = document.getElementById('event-modal-note');
 const eventCloseBtn = document.getElementById('event-modal-close');
 const eventConfirmBtn = document.getElementById('event-modal-confirm');
+let lastFocusedEventBtn = null;
 
 function openEventModal(btn) {
 	if (!eventModal) return;
 
+	lastFocusedEventBtn = btn;
 	eventModalTitle.textContent = btn.getAttribute('data-title');
 	eventModalPeriod.textContent = btn.getAttribute('data-period');
 	eventModalDesc.textContent = btn.getAttribute('data-desc');
 	eventModalNote.textContent = btn.getAttribute('data-note');
 	eventModal.classList.add('open');
+
+	if (eventConfirmBtn) {
+		eventConfirmBtn.focus();
+	}
 }
 
 function closeEventModal() {
 	if (!eventModal) return;
 	eventModal.classList.remove('open');
+
+	if (lastFocusedEventBtn) {
+		lastFocusedEventBtn.focus();
+		lastFocusedEventBtn = null;
+	}
 }
 
 window.addEventListener('DOMContentLoaded', function () {

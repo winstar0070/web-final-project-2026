@@ -15,6 +15,7 @@ const qtyMinusBtn = document.getElementById('qty-minus');
 const qtyPlusBtn = document.getElementById('qty-plus');
 const detailCloseBtn = document.getElementById('detail-modal-close');
 const detailConfirmBtn = document.getElementById('detail-modal-confirm');
+let lastFocusedMenuBtn = null;
 
 function filterMenu(category, activeBtn) {
 	const filterBtns = document.querySelectorAll('.filter-btn');
@@ -52,6 +53,7 @@ function updateDetailTotal() {
 }
 
 function openDetailModal(btn) {
+	lastFocusedMenuBtn = btn;
 	selectedPrice = Number(btn.getAttribute('data-price'));
 	selectedHasBone = btn.getAttribute('data-bone') === 'true';
 	selectedQty = 1;
@@ -70,16 +72,28 @@ function openDetailModal(btn) {
 
 	updateDetailTotal();
 	detailModal.classList.add('open');
+
+	if (detailCloseBtn) {
+		detailCloseBtn.focus();
+	}
 }
 
 function closeDetailModal() {
 	detailModal.classList.remove('open');
+
+	if (lastFocusedMenuBtn) {
+		lastFocusedMenuBtn.focus();
+		lastFocusedMenuBtn = null;
+	}
 }
 
 function changeQty(num) {
 	selectedQty += num;
 	if (selectedQty < 1) {
 		selectedQty = 1;
+	}
+	if (selectedQty > 99) {
+		selectedQty = 99;
 	}
 	detailQty.textContent = selectedQty;
 	updateDetailTotal();

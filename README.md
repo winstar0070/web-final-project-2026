@@ -19,11 +19,11 @@
 | 2 | 인기 메뉴 | 3열 카드 그리드(PC 3열 / 태블릿 2열 / 모바일 1열), 대표 치킨 3종 이미지·설명·가격 |
 | 3 | 바삭치킨의 약속 | 2단 스플릿 레이아웃(왼쪽 브랜드 철학 소개 + 오른쪽 번호형 원칙 리스트 3개) |
 | 4 | 진행 중인 이벤트 | 2열 가로 배너 카드, 버튼 클릭 시 이벤트 상세 모달(`#event-modal`) 열기·닫기 |
-| 5 | 매장·문의 안내 | 풀와이드 CTA 배너(대표번호, 영업시간, 전국 매장 요약 및 `contact.html` 이동 버튼) |
+| 5 | 매장·문의 안내 | 하단 CTA 배너(대표번호, 매장별 영업시간 안내, 전국 매장 요약 및 `contact.html` 이동 버튼) |
 
 ### 문의하기 페이지 (`contact.html`)
 
-- **가맹 및 단체주문 문의 폼:** 문의 종류, 이름, 연락처, 이메일, 문의 내용 5개 필수 입력 항목과 실시간/제출 시 유효성 검사, 검증 통과 시 성공 모달(`#success-modal`) 표시
+- **가맹 및 단체주문 문의 폼:** 문의 종류, 이름, 연락처, 이메일, 문의 내용 5개 필수 입력 항목에 대해 제출 시 유효성 검사를 수행하고, 사용자가 항목을 다시 입력하면 기존 오류 표시를 해제한다. 검증을 통과하면 성공 모달(`#success-modal`)을 표시한다.
 - **전국 매장 안내:** 서울·경기·부산 지역 필터 버튼과 매장 5곳 정보 카드
 
 ### 추가 브랜드 페이지
@@ -42,9 +42,9 @@
 
 | 필수 요건 | 배치 위치 | 구현 내용 |
 | --- | --- | --- |
-| 1. 반응형 | 전체 페이지 (`style.css`, `common.js`) | PC / 태블릿(`1024px` 이하) / 모바일(`768px` 이하) 3단계 미디어쿼리 적용, 모바일에서는 `#hamburger-btn` 클릭으로 `#gnb` 메뉴를 여닫는 햄버거 메뉴로 전환 |
+| 1. 반응형 | 전체 페이지 (`style.css`, `common.js`) | 기본 스타일 + 미디어쿼리 2개(`1024px`, `768px`)로 PC·태블릿·모바일 3단계 반응형 적용, 모바일에서는 `#hamburger-btn` 클릭으로 `#gnb` 메뉴를 여닫는 햄버거 메뉴로 전환 |
 | 2. 다크모드 | 전체 페이지 공통 헤더 (`#dark-mode-btn`) | 토글 버튼 클릭 시 `body`에 `dark-mode` 클래스를 전환하고 `:root`와 `body.dark-mode` CSS 변수로 전체 페이지 색상 전환 (`index.html`, `contact.html` 포함 전 페이지 적용) |
-| 3. 모달 | `index.html` (`#event-modal`), `contact.html` (`#success-modal`), `menu.html` (`#detail-modal`) | 버튼/폼 제출로 열리고, 닫기(`×`)·확인 버튼·배경 클릭·`Escape` 키로 닫히는 모달 구현 |
+| 3. 모달 | `index.html` (`#event-modal`), `contact.html` (`#success-modal`), `menu.html` (`#detail-modal`) | 버튼/폼 제출로 열리고, 닫기(`×`)·확인/닫기 버튼·배경 클릭·`Escape` 키로 닫히는 모달 구현 |
 | 4. 폼 에러 확인 | `contact.html` (`#contact-form`, `contact.js`) | 필수 입력 5개(문의 종류·이름·연락처·이메일·문의 내용) 검사, 연락처·이메일 정규식 형식 검사, 항목별 `.msg` 에러 메시지 표시, 검증 통과 시 성공 모달 표시 |
 | 5. 라이브러리 | `index.html` (Swiper + AOS), `contact.html`·`menu.html`·`story.html` (AOS) | CDN으로 외부 연결 후 `index.js`와 `common.js`에서 초기화하여 슬라이더와 스크롤 애니메이션이 실제로 동작 |
 
@@ -102,7 +102,7 @@ function toggleDarkMode() {
 `style.css`에서는 기본 라이트모드 색상을 `:root`에 CSS 변수로 정의하고, `body.dark-mode` 선택자에서 동일한 이름의 CSS 변수 값을 어두운 테마 색상으로 재정의한다.
 
 ```css
-/* style.css */
+/* style.css (핵심 변수 및 스타일 발췌) */
 :root {
 	--bg-main: #f8f9fa;
 	--bg-header: #ffffff;
@@ -112,10 +112,13 @@ function toggleDarkMode() {
 	--text-main: #18181b;
 	--text-sub: #52525b;
 	--border-color: #e4e4e7;
-	--accent: #ea580c;
+	--accent: #c2410c;
+	--on-accent: #ffffff;
+	/* ... 나머지 변수 일부 생략 */
 }
 
 body.dark-mode {
+	color-scheme: dark;
 	--bg-main: #18181b;
 	--bg-header: #121215;
 	--bg-card: #27272a;
@@ -125,15 +128,18 @@ body.dark-mode {
 	--text-sub: #d4d4d8;
 	--border-color: #3f3f46;
 	--accent: #f97316;
+	--on-accent: #18181b;
+	/* ... 나머지 변수 일부 생략 */
 }
 
 body {
 	background-color: var(--bg-main);
 	color: var(--text-main);
+	/* ... 폰트 및 레이아웃 속성 일부 생략 */
 }
 ```
 
-`body`, `.site-header`, `.card`, `.form-box`, `.modal-box`, `.site-footer` 등 페이지의 모든 주요 요소가 `var(--bg-main)`, `var(--bg-card)`, `var(--text-main)` 같은 CSS 변수를 참조하고 있기 때문에, JavaScript가 `body`에 `dark-mode` 클래스를 붙이거나 떼는 것만으로 모든 변수 값이 즉시 바뀌며 페이지 전체 색상이 한 번에 전환된다.
+`body.dark-mode`에서 재정의한 CSS 변수는 하위 자식 요소로 상속되며 `:root`에 선언된 기본값보다 우선 적용된다. 따라서 `body`, `.site-header`, `.card`, `.btn`, `.form-box`, `.modal-box`, `.site-footer` 등 `var(--...)` 변수를 참조하는 모든 요소가 JavaScript의 `dark-mode` 클래스 전환 한 번으로 즉시 어두운 테마와 밝은 테마 사이를 오가게 된다.
 
 ---
 
@@ -141,7 +147,7 @@ body {
 
 화면 너비에 따라 구조와 배치 방식이 크게 바뀌는 **공통 헤더 내비게이션(GNB → 모바일 햄버거 메뉴) 영역**을 기준으로 설명한다.
 
-### 1. HTML 구조 (`index.html`, `contact.html` 공통)
+### 1. HTML 구조 (`index.html` 기준 — 페이지별 활성 메뉴에 `active` 및 `aria-current="page"` 적용)
 
 ```html
 <header class="site-header">
@@ -149,7 +155,7 @@ body {
 		<a href="index.html" class="logo">바삭치킨</a>
 		<nav class="gnb" id="gnb" aria-label="주 메뉴">
 			<ul class="menu">
-				<li><a href="index.html" class="active">홈</a></li>
+				<li><a href="index.html" class="active" aria-current="page">홈</a></li>
 				<li><a href="menu.html">메뉴</a></li>
 				<li><a href="story.html">브랜드 소개</a></li>
 				<li><a href="contact.html">문의하기</a></li>
@@ -167,14 +173,19 @@ body {
 </header>
 ```
 
-- `<header class="site-header">` 내부에 `.header-inner` 플렉스 컨테이너를 두고, 왼쪽에 로고(`.logo`), 가운데에 내비게이션(`<nav class="gnb" id="gnb">`와 `<ul class="menu">`), 오른쪽에 액션 영역(`.header-actions`: 다크모드 버튼 + 햄버거 버튼 `.hamburger-btn`)을 배치했다.
+- `<header class="site-header">` 내부에 `.container.header-inner` 플렉스 컨테이너를 두고, 왼쪽에 로고(`.logo`), 로고와 액션 영역 사이에 내비게이션(`<nav class="gnb" id="gnb">`와 `<ul class="menu">`), 오른쪽에 액션 영역(`.header-actions`: 다크모드 버튼 + 햄버거 버튼 `.hamburger-btn`)을 배치했다.
 
 ### 2. 기본 CSS(PC·태블릿)와 미디어쿼리 조건 (`style.css`)
 
 기본 스타일(화면 너비 `769px` 이상)에서는 메뉴를 가로로 나열하고 햄버거 버튼을 숨긴다. 화면 너비가 **`768px` 이하**가 되면 `@media (max-width: 768px)` 조건이 적용된다.
 
 ```css
-/* 기본 스타일 (PC / 태블릿) */
+/* 기본 스타일 (PC / 태블릿, 관련 속성 발췌) */
+.container {
+	padding: 0 24px;
+	/* ... width, max-width, margin 일부 생략 */
+}
+
 .header-inner {
 	display: flex;
 	align-items: center;
@@ -196,14 +207,20 @@ body {
 .menu a {
 	display: inline-block;
 	padding: 6px 12px;
+	/* ... 색상 및 전환 속성 일부 생략 */
 }
 
 .hamburger-btn {
 	display: none;
+	/* ... 크기 및 정렬 속성 일부 생략 */
 }
 
-/* 모바일 미디어쿼리 (768px 이하) */
+/* 모바일 미디어쿼리 (768px 이하, 헤더 관련 속성 발췌) */
 @media (max-width: 768px) {
+	.container {
+		padding: 0 16px;
+	}
+
 	.header-inner {
 		min-height: 60px;
 	}
@@ -243,6 +260,7 @@ body {
 		padding: 7px 10px;
 		font-size: 13px;
 	}
+	/* ... 본문 섹션 반응형 속성 일부 생략 */
 }
 ```
 
@@ -250,6 +268,7 @@ body {
 
 | 선택자 | 바뀌는 CSS 속성 | 기본값 (`> 768px`) → 모바일 (`<= 768px`) | 변화 이유 및 역할 |
 | --- | --- | --- | --- |
+| `.container` | `padding` | `0 24px` → `0 16px` | 좁은 모바일 화면에서 헤더 좌우 여백을 줄여 로고와 버튼 영역이 충분한 가로 폭을 확보하도록 한다. |
 | `.header-inner` | `min-height` | `68px` → `60px` | 좁은 모바일 화면에서 상단 헤더가 세로 공간을 과도하게 차지하지 않도록 높이를 줄인다. |
 | `.hamburger-btn` | `display` | `none` → `flex` | PC에서는 불필요한 햄버거 버튼을 숨겼다가, 모바일 폭에서만 3줄 아이콘 버튼을 화면에 나타나게 한다. |
 | `.gnb` | `display` | `block` → `none` (`.gnb.open`일 때 `block`) | 좁은 화면에서 메뉴가 로고·버튼과 겹치지 않도록 평소에는 숨기고, 햄버거 버튼 클릭으로 `open` 클래스가 붙을 때만 펼쳐지게 한다. |
@@ -262,4 +281,4 @@ body {
 ### 4. 최종 화면 변화
 
 - **PC·태블릿 (`769px` 이상):** 헤더 한 줄에 로고, 가로 4개 메뉴(`홈`, `메뉴`, `브랜드 소개`, `문의하기`), 다크모드 버튼이 나란히 표시되며 햄버거 버튼은 보이지 않는다.
-- **모바일 (`768px` 이하):** 상단 바에는 로고와 다크모드 버튼, 햄버거 버튼만 남아 레이아웃 깨짐 없이 깔끔하게 정리된다. 햄버거 버튼을 누르면 `common.js`의 `toggleMobileMenu` 함수가 `#gnb`에 `open` 클래스를 토글하여 헤더 바로 아래로 세로형 드롭다운 메뉴가 펼쳐지고, 다시 누르거나 메뉴를 선택하면 닫힌다.
+- **모바일 (`768px` 이하):** 상단 바에는 로고와 다크모드 버튼, 햄버거 버튼만 남아 레이아웃 깨짐 없이 깔끔하게 정리된다. 햄버거 버튼을 누르면 `common.js`의 `toggleMobileMenu` 함수가 `#gnb`에 `open` 클래스를 토글하여 헤더 바로 아래로 세로형 드롭다운 메뉴가 펼쳐지고, 다시 누르거나 메뉴 링크 선택·`Escape` 키 입력·화면 폭 `768px` 초과 리사이즈 시 `closeMobileMenu`로 자동 닫힌다.

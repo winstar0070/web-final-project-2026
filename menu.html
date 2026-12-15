@@ -16,7 +16,7 @@
 			<nav class="gnb" id="gnb" aria-label="주 메뉴">
 				<ul class="menu">
 					<li><a href="index.html">홈</a></li>
-					<li><a href="menu.html" class="active">메뉴</a></li>
+					<li><a href="menu.html" class="active" aria-current="page">메뉴</a></li>
 					<li><a href="story.html">브랜드 소개</a></li>
 					<li><a href="contact.html">문의하기</a></li>
 				</ul>
@@ -165,11 +165,11 @@
 			<p class="modal-desc" id="detail-desc">메뉴 설명</p>
 			<div class="price" id="detail-base-price">0원</div>
 
-			<div class="option-box" id="bone-box">
-				<p class="option-title">뼈 / 순살 선택</p>
+			<fieldset class="option-box" id="bone-box">
+				<legend class="option-title">뼈 / 순살 선택</legend>
 				<label><input type="radio" name="bone" value="0" checked> 뼈 (기본)</label>
 				<label><input type="radio" name="bone" value="1000"> 순살 (+1,000원)</label>
-			</div>
+			</fieldset>
 
 			<div class="qty-row">
 				<span>수량:</span>

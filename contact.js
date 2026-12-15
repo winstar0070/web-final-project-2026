@@ -5,6 +5,7 @@ const successModal = document.getElementById('success-modal');
 const successMessage = document.getElementById('success-message');
 const successCloseBtn = document.getElementById('success-modal-close');
 const successConfirmBtn = document.getElementById('success-modal-confirm');
+let lastFocusedElement = null;
 
 function setError(fieldId, hasError) {
 	const box = document.getElementById(fieldId);
@@ -20,14 +21,24 @@ function setError(fieldId, hasError) {
 function openSuccessModal(nameVal, typeVal) {
 	if (!successModal) return;
 
+	lastFocusedElement = document.activeElement;
 	successMessage.textContent =
-		nameVal + '님의 [' + typeVal + ']가 정상적으로 접수되었습니다. 확인 후 빠르게 연락드리겠습니다.';
+		nameVal + '님의 [' + typeVal + '] 접수가 완료되었습니다. 확인 후 빠르게 연락드리겠습니다.';
 	successModal.classList.add('open');
+
+	if (successConfirmBtn) {
+		successConfirmBtn.focus();
+	}
 }
 
 function closeSuccessModal() {
 	if (!successModal) return;
 	successModal.classList.remove('open');
+
+	if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+		lastFocusedElement.focus();
+		lastFocusedElement = null;
+	}
 }
 
 function validateInquiry(e) {
@@ -39,8 +50,8 @@ function validateInquiry(e) {
 	const emailVal = document.getElementById('inq-email').value.trim();
 	const textVal = document.getElementById('inq-text').value.trim();
 
-	const phonePattern = /^[0-9]{2,3}-?[0-9]{3,4}-?[0-9]{4}$/;
-	const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+	const phonePattern = /^[0-9]{2,3}-[0-9]{3,4}-[0-9]{4}$|^[0-9]{9,11}$/;
+	const emailPattern = /^[^\s@]+@([^\s@.]+\.)+[^\s@.]{2,}$/;
 
 	let isValid = true;
 
