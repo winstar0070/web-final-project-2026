@@ -104,33 +104,33 @@ function toggleDarkMode() {
 ```css
 /* style.css (핵심 변수 및 스타일 발췌) */
 :root {
-	--bg-main: #f9f7f2;
-	--bg-header: #f9f7f2;
+	--bg-main: #fafaf9;
+	--bg-header: #fafaf9;
 	--bg-card: #ffffff;
-	--bg-soft: #f0ece3;
+	--bg-soft: #f2f1ee;
 	--bg-input: #ffffff;
-	--text-main: #1c1917;
-	--text-sub: #57534e;
+	--text-main: #141414;
+	--text-sub: #4a4a4a;
 	/* ... 보조 색상 변수 일부 생략 */
-	--border-color: #dfd9ce;
-	--accent: #b83714;
+	--border-color: #dedcd7;
+	--accent: #141414;
 	--on-accent: #ffffff;
 	/* ... 나머지 변수 일부 생략 */
 }
 
 body.dark-mode {
 	color-scheme: dark;
-	--bg-main: #161412;
-	--bg-header: #161412;
-	--bg-card: #1f1c19;
-	--bg-soft: #282420;
-	--bg-input: #161412;
-	--text-main: #f3efe8;
-	--text-sub: #c6bfb4;
+	--bg-main: #111111;
+	--bg-header: #111111;
+	--bg-card: #1a1a1a;
+	--bg-soft: #242424;
+	--bg-input: #111111;
+	--text-main: #f4f4f2;
+	--text-sub: #b8b8b4;
 	/* ... 보조 색상 변수 일부 생략 */
-	--border-color: #36302a;
-	--accent: #e56b38;
-	--on-accent: #161412;
+	--border-color: #303030;
+	--accent: #f4f4f2;
+	--on-accent: #111111;
 	/* ... 나머지 변수 일부 생략 */
 }
 

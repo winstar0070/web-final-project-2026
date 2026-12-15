@@ -1,43 +1,43 @@
 /* ===== CSS 변수 (라이트모드 기본 / 다크모드 전환) ===== */
 :root {
-	--bg-main: #f9f7f2;
-	--bg-header: #f9f7f2;
+	--bg-main: #fafaf9;
+	--bg-header: #fafaf9;
 	--bg-card: #ffffff;
-	--bg-soft: #f0ece3;
+	--bg-soft: #f2f1ee;
 	--bg-input: #ffffff;
-	--text-main: #1c1917;
-	--text-sub: #57534e;
-	--text-muted: #6b655e;
-	--border-color: #dfd9ce;
-	--accent: #b83714;
-	--accent-hover: #922a0e;
+	--text-main: #141414;
+	--text-sub: #4a4a4a;
+	--text-muted: #666666;
+	--border-color: #dedcd7;
+	--accent: #141414;
+	--accent-hover: #333333;
 	--on-accent: #ffffff;
-	--highlight: #8f4700;
-	--tag-bg: #efe5d8;
-	--tag-text: #7c2d12;
-	--overlay: rgba(24, 20, 17, 0.58);
+	--highlight: #141414;
+	--tag-bg: #ebe9e4;
+	--tag-text: #262626;
+	--overlay: rgba(0, 0, 0, 0.56);
 	--error: #b91c1c;
 	--success: #166534;
 }
 
 body.dark-mode {
 	color-scheme: dark;
-	--bg-main: #161412;
-	--bg-header: #161412;
-	--bg-card: #1f1c19;
-	--bg-soft: #282420;
-	--bg-input: #161412;
-	--text-main: #f3efe8;
-	--text-sub: #c6bfb4;
-	--text-muted: #a69e92;
-	--border-color: #36302a;
-	--accent: #e56b38;
-	--accent-hover: #f08354;
-	--on-accent: #161412;
-	--highlight: #efb657;
-	--tag-bg: #31251d;
-	--tag-text: #f3c29c;
-	--overlay: rgba(0, 0, 0, 0.74);
+	--bg-main: #111111;
+	--bg-header: #111111;
+	--bg-card: #1a1a1a;
+	--bg-soft: #242424;
+	--bg-input: #111111;
+	--text-main: #f4f4f2;
+	--text-sub: #b8b8b4;
+	--text-muted: #9a9a95;
+	--border-color: #303030;
+	--accent: #f4f4f2;
+	--accent-hover: #d8d8d4;
+	--on-accent: #111111;
+	--highlight: #f4f4f2;
+	--tag-bg: #2a2a2a;
+	--tag-text: #e5e5e2;
+	--overlay: rgba(0, 0, 0, 0.76);
 	--error: #f87171;
 	--success: #4ade80;
 }
